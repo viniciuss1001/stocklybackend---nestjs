@@ -1,10 +1,10 @@
 generator client {
   provider = "prisma-client-js"
-  output   = "../generated/prisma"
+  output   = "./generated/prisma"
 }
 
 datasource db {
-  provider = "postgresql"
+  provider = "sqlite"
   url      = env("DATABASE_URL")
 }
 
@@ -33,7 +33,7 @@ model AuditLog {
   description String
   createdAt   DateTime @default(now())
   companyId   String?
-  Company     Company? @relation(fields: [companyId], references: [id])
+  company     Company? @relation(fields: [companyId], references: [id])
   User        User     @relation(fields: [userId], references: [id])
 
   @@index([entity])
@@ -41,16 +41,17 @@ model AuditLog {
 }
 
 model Category {
-  id        String    @id
+  id        String    @id @default(cuid())
   name      String    @unique
   createAt  DateTime  @default(now())
-  updatedAt DateTime
-  companyId String?
-  Company   Company?  @relation(fields: [companyId], references: [id])
-  Product   Product[]
+  updatedAt DateTime  @updatedAt
+  companyId String
+  company   Company   @relation(fields: [companyId], references: [id])
+  products  Product[]
 
   @@unique([companyId, name])
 }
+
 
 model Company {
   id              String            @id
@@ -86,7 +87,7 @@ model Delivery {
   warehouseId       String
   supplierInvoiceId String?
   companyId         String
-  Company           Company          @relation(fields: [companyId], references: [id])
+  company           Company          @relation(fields: [companyId], references: [id])
   Product           Product          @relation(fields: [productId], references: [id])
   Supplier          Supplier         @relation(fields: [supplierId], references: [id])
   SupplierInvoice   SupplierInvoice? @relation(fields: [supplierInvoiceId], references: [id])
@@ -127,7 +128,7 @@ model Product {
   companyId        String
   Delivery         Delivery[]
   Category         Category?          @relation(fields: [categoryId], references: [id])
-  Company          Company            @relation(fields: [companyId], references: [id])
+  company          Company            @relation(fields: [companyId], references: [id])
   Supplier         Supplier?          @relation(fields: [supplierId], references: [id])
   StockMovement    StockMovement[]
   WarehouseProduct WarehouseProduct[]
@@ -150,7 +151,7 @@ model Service {
   serviceProviderId String
   serviceTypeId     String
   companyId         String
-  Company           Company          @relation(fields: [companyId], references: [id])
+  company           Company          @relation(fields: [companyId], references: [id])
   User              User             @relation(fields: [createdByUserId], references: [id])
   SupplierInvoice   SupplierInvoice? @relation(fields: [invoiceId], references: [id])
   ServiceLocation   ServiceLocation  @relation(fields: [serviceLocationId], references: [id])
@@ -166,7 +167,7 @@ model ServiceLocation {
   updatedAt DateTime
   companyId String?
   Service   Service[]
-  Company   Company?  @relation(fields: [companyId], references: [id])
+  company   Company?  @relation(fields: [companyId], references: [id])
 }
 
 model ServiceProvider {
@@ -191,7 +192,7 @@ model ServiceType {
   updatedAt DateTime
   companyId String?
   Service   Service[]
-  Company   Company?  @relation(fields: [companyId], references: [id])
+  company   Company?  @relation(fields: [companyId], references: [id])
 }
 
 model Session {
@@ -218,7 +219,7 @@ model StockMovement {
   quantityAfter                                             Int?
   quantityBefore                                            Int?
   companyId                                                 String
-  Company                                                   Company        @relation(fields: [companyId], references: [id])
+  company                                                   Company        @relation(fields: [companyId], references: [id])
   WareHouse_StockMovement_destinationWarehouseIdToWareHouse WareHouse?     @relation("StockMovement_destinationWarehouseIdToWareHouse", fields: [destinationWarehouseId], references: [id])
   WareHouse_StockMovement_originWarehouseIdToWareHouse      WareHouse?     @relation("StockMovement_originWarehouseIdToWareHouse", fields: [originWarehouseId], references: [id])
   Product                                                   Product        @relation(fields: [productId], references: [id])
@@ -237,7 +238,7 @@ model Supplier {
   companyId       String?
   Delivery        Delivery[]
   Product         Product[]
-  Company         Company?          @relation(fields: [companyId], references: [id])
+  company         Company?          @relation(fields: [companyId], references: [id])
   SupplierInvoice SupplierInvoice[]
 }
 
@@ -256,7 +257,7 @@ model SupplierInvoice {
   companyId         String?
   Delivery          Delivery[]
   Service           Service[]
-  Company           Company?         @relation(fields: [companyId], references: [id])
+  company           Company?         @relation(fields: [companyId], references: [id])
   ServiceProvider   ServiceProvider? @relation(fields: [serviceProviderId], references: [id])
   Supplier          Supplier?        @relation(fields: [supplierId], references: [id])
 }
@@ -281,7 +282,7 @@ model User {
   PasswordResetToken PasswordResetToken?
   Service            Service[]
   Session            Session[]
-  Company            Company?            @relation(fields: [companyId], references: [id])
+  company            Company?            @relation(fields: [companyId], references: [id])
 }
 
 model WareHouse {
@@ -295,7 +296,7 @@ model WareHouse {
   Delivery                                                      Delivery[]
   StockMovement_StockMovement_destinationWarehouseIdToWareHouse StockMovement[]    @relation("StockMovement_destinationWarehouseIdToWareHouse")
   StockMovement_StockMovement_originWarehouseIdToWareHouse      StockMovement[]    @relation("StockMovement_originWarehouseIdToWareHouse")
-  Company                                                       Company?           @relation(fields: [companyId], references: [id])
+  company                                                       Company?           @relation(fields: [companyId], references: [id])
   WarehouseProduct                                              WarehouseProduct[]
 }
 
