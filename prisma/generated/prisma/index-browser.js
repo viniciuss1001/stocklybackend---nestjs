@@ -130,62 +130,40 @@ exports.Prisma.AccountScalarFieldEnum = {
   updatedAt: 'updatedAt'
 };
 
-exports.Prisma.AuditLogScalarFieldEnum = {
+exports.Prisma.SessionScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
-  action: 'action',
-  entity: 'entity',
-  entityId: 'entityId',
-  description: 'description',
+  expires: 'expires',
+  sessionToken: 'sessionToken',
+  accessToken: 'accessToken',
   createdAt: 'createdAt',
-  companyId: 'companyId'
-};
-
-exports.Prisma.CategoryScalarFieldEnum = {
-  id: 'id',
-  name: 'name',
-  createAt: 'createAt',
-  updatedAt: 'updatedAt',
-  companyId: 'companyId'
+  updatedAt: 'updatedAt'
 };
 
 exports.Prisma.CompanyScalarFieldEnum = {
   id: 'id',
   name: 'name',
   cnpj: 'cnpj',
+  corporateName: 'corporateName',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt',
-  corporateName: 'corporateName'
+  updatedAt: 'updatedAt'
 };
 
-exports.Prisma.DeliveryScalarFieldEnum = {
+exports.Prisma.UserScalarFieldEnum = {
   id: 'id',
-  productId: 'productId',
-  supplierId: 'supplierId',
-  quantity: 'quantity',
-  expectedAt: 'expectedAt',
-  updatedAt: 'updatedAt',
-  status: 'status',
+  name: 'name',
+  email: 'email',
+  office: 'office',
   createdAt: 'createdAt',
-  warehouseId: 'warehouseId',
-  supplierInvoiceId: 'supplierInvoiceId',
+  updatedAt: 'updatedAt',
+  emailVerified: 'emailVerified',
+  image: 'image',
+  password: 'password',
+  department: 'department',
+  description: 'description',
+  phone: 'phone',
+  lastLogin: 'lastLogin',
   companyId: 'companyId'
-};
-
-exports.Prisma.NotificationScalarFieldEnum = {
-  id: 'id',
-  title: 'title',
-  message: 'message',
-  type: 'type',
-  read: 'read',
-  userId: 'userId',
-  createdAt: 'createdAt'
-};
-
-exports.Prisma.PasswordResetTokenScalarFieldEnum = {
-  token: 'token',
-  userId: 'userId',
-  expiresAt: 'expiresAt'
 };
 
 exports.Prisma.ProductScalarFieldEnum = {
@@ -198,67 +176,27 @@ exports.Prisma.ProductScalarFieldEnum = {
   updatedAt: 'updatedAt',
   supplierId: 'supplierId',
   categoryId: 'categoryId',
-  expirationDate: 'expirationDate',
   minimumStock: 'minimumStock',
-  usageStatus: 'usageStatus',
   unit: 'unit',
+  expirationDate: 'expirationDate',
+  usageStatus: 'usageStatus',
   companyId: 'companyId'
 };
 
-exports.Prisma.ServiceScalarFieldEnum = {
-  id: 'id',
-  status: 'status',
-  description: 'description',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt',
-  attachmentUrl: 'attachmentUrl',
-  cost: 'cost',
-  createdByUserId: 'createdByUserId',
-  invoiceId: 'invoiceId',
-  serviceDate: 'serviceDate',
-  serviceLocationId: 'serviceLocationId',
-  serviceProviderId: 'serviceProviderId',
-  serviceTypeId: 'serviceTypeId',
-  companyId: 'companyId'
-};
-
-exports.Prisma.ServiceLocationScalarFieldEnum = {
+exports.Prisma.WareHouseScalarFieldEnum = {
   id: 'id',
   name: 'name',
-  address: 'address',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt',
-  companyId: 'companyId'
-};
-
-exports.Prisma.ServiceProviderScalarFieldEnum = {
-  id: 'id',
-  name: 'name',
-  email: 'email',
-  phone: 'phone',
-  cnpj: 'cnpj',
+  location: 'location',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   description: 'description',
   companyId: 'companyId'
 };
 
-exports.Prisma.ServiceTypeScalarFieldEnum = {
-  id: 'id',
-  name: 'name',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt',
-  companyId: 'companyId'
-};
-
-exports.Prisma.SessionScalarFieldEnum = {
-  id: 'id',
-  userId: 'userId',
-  expires: 'expires',
-  sessionToken: 'sessionToken',
-  accessToken: 'accessToken',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+exports.Prisma.WarehouseProductScalarFieldEnum = {
+  warehouseId: 'warehouseId',
+  productId: 'productId',
+  quantity: 'quantity'
 };
 
 exports.Prisma.StockMovementScalarFieldEnum = {
@@ -282,59 +220,121 @@ exports.Prisma.SupplierScalarFieldEnum = {
   email: 'email',
   contactPhone: 'contactPhone',
   description: 'description',
+  cnpj: 'cnpj',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   deliveryTime: 'deliveryTime',
-  cnpj: 'cnpj',
   companyId: 'companyId'
 };
 
 exports.Prisma.SupplierInvoiceScalarFieldEnum = {
   id: 'id',
-  supplierId: 'supplierId',
   title: 'title',
   description: 'description',
   amount: 'amount',
   dueDate: 'dueDate',
-  status: 'status',
   fileUrl: 'fileUrl',
+  status: 'status',
+  supplierId: 'supplierId',
+  serviceProviderId: 'serviceProviderId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
-  serviceProviderId: 'serviceProviderId',
   companyId: 'companyId'
 };
 
-exports.Prisma.UserScalarFieldEnum = {
+exports.Prisma.AuditLogScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  action: 'action',
+  entity: 'entity',
+  entityId: 'entityId',
+  description: 'description',
+  createdAt: 'createdAt',
+  companyId: 'companyId'
+};
+
+exports.Prisma.CategoryScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  createAt: 'createAt',
+  updatedAt: 'updatedAt',
+  companyId: 'companyId'
+};
+
+exports.Prisma.DeliveryScalarFieldEnum = {
+  id: 'id',
+  productId: 'productId',
+  supplierId: 'supplierId',
+  quantity: 'quantity',
+  expectedAt: 'expectedAt',
+  updatedAt: 'updatedAt',
+  status: 'status',
+  createdAt: 'createdAt',
+  warehouseId: 'warehouseId',
+  supplierInvoiceId: 'supplierInvoiceId',
+  companyId: 'companyId'
+};
+
+exports.Prisma.PasswordResetTokenScalarFieldEnum = {
+  token: 'token',
+  userId: 'userId',
+  expiresAt: 'expiresAt'
+};
+
+exports.Prisma.NotificationScalarFieldEnum = {
+  id: 'id',
+  title: 'title',
+  message: 'message',
+  type: 'type',
+  read: 'read',
+  userId: 'userId',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.ServiceScalarFieldEnum = {
+  id: 'id',
+  serviceProviderId: 'serviceProviderId',
+  serviceTypeId: 'serviceTypeId',
+  serviceLocationId: 'serviceLocationId',
+  serviceDate: 'serviceDate',
+  cost: 'cost',
+  status: 'status',
+  description: 'description',
+  attachmentUrl: 'attachmentUrl',
+  invoiceId: 'invoiceId',
+  createdByUserId: 'createdByUserId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  companyId: 'companyId'
+};
+
+exports.Prisma.ServiceProviderScalarFieldEnum = {
   id: 'id',
   name: 'name',
   email: 'email',
-  office: 'office',
+  phone: 'phone',
+  cnpj: 'cnpj',
+  description: 'description',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
-  emailVerified: 'emailVerified',
-  image: 'image',
-  password: 'password',
-  department: 'department',
-  description: 'description',
-  phone: 'phone',
-  lastLogin: 'lastLogin',
   companyId: 'companyId'
 };
 
-exports.Prisma.WareHouseScalarFieldEnum = {
+exports.Prisma.ServiceTypeScalarFieldEnum = {
   id: 'id',
   name: 'name',
-  location: 'location',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
-  description: 'description',
   companyId: 'companyId'
 };
 
-exports.Prisma.WarehouseProductScalarFieldEnum = {
-  warehouseId: 'warehouseId',
-  productId: 'productId',
-  quantity: 'quantity'
+exports.Prisma.ServiceLocationScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  address: 'address',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  companyId: 'companyId'
 };
 
 exports.Prisma.SortOrder = {
@@ -346,24 +346,9 @@ exports.Prisma.NullsOrder = {
   first: 'first',
   last: 'last'
 };
-exports.DeliveryStatus = exports.$Enums.DeliveryStatus = {
-  PENDING: 'PENDING',
-  COMPLETED: 'COMPLETED',
-  CANCELED: 'CANCELED',
-  LATE: 'LATE'
-};
-
-exports.NotificationType = exports.$Enums.NotificationType = {
-  SYSTEM: 'SYSTEM',
-  WARNING: 'WARNING',
-  INFO: 'INFO',
-  ERROR: 'ERROR'
-};
-
-exports.UsageStatus = exports.$Enums.UsageStatus = {
-  IN_STOCK: 'IN_STOCK',
-  IN_USE: 'IN_USE',
-  CONSUMED: 'CONSUMED'
+exports.Office = exports.$Enums.Office = {
+  ADMIN: 'ADMIN',
+  GESTOR: 'GESTOR'
 };
 
 exports.UnitType = exports.$Enums.UnitType = {
@@ -373,10 +358,10 @@ exports.UnitType = exports.$Enums.UnitType = {
   SQUARE_METER: 'SQUARE_METER'
 };
 
-exports.ServiceStatus = exports.$Enums.ServiceStatus = {
-  PENDING: 'PENDING',
-  COMPLETED: 'COMPLETED',
-  CANCELED: 'CANCELED'
+exports.UsageStatus = exports.$Enums.UsageStatus = {
+  IN_STOCK: 'IN_STOCK',
+  IN_USE: 'IN_USE',
+  CONSUMED: 'CONSUMED'
 };
 
 exports.MovementType = exports.$Enums.MovementType = {
@@ -398,31 +383,46 @@ exports.InvoiceStatus = exports.$Enums.InvoiceStatus = {
   CANCELED: 'CANCELED'
 };
 
-exports.Office = exports.$Enums.Office = {
-  ADMIN: 'ADMIN',
-  GESTOR: 'GESTOR'
+exports.DeliveryStatus = exports.$Enums.DeliveryStatus = {
+  PENDING: 'PENDING',
+  COMPLETED: 'COMPLETED',
+  CANCELED: 'CANCELED',
+  LATE: 'LATE'
+};
+
+exports.NotificationType = exports.$Enums.NotificationType = {
+  SYSTEM: 'SYSTEM',
+  WARNING: 'WARNING',
+  INFO: 'INFO',
+  ERROR: 'ERROR'
+};
+
+exports.ServiceStatus = exports.$Enums.ServiceStatus = {
+  PENDING: 'PENDING',
+  COMPLETED: 'COMPLETED',
+  CANCELED: 'CANCELED'
 };
 
 exports.Prisma.ModelName = {
   Account: 'Account',
-  AuditLog: 'AuditLog',
-  Category: 'Category',
-  Company: 'Company',
-  Delivery: 'Delivery',
-  Notification: 'Notification',
-  PasswordResetToken: 'PasswordResetToken',
-  Product: 'Product',
-  Service: 'Service',
-  ServiceLocation: 'ServiceLocation',
-  ServiceProvider: 'ServiceProvider',
-  ServiceType: 'ServiceType',
   Session: 'Session',
+  Company: 'Company',
+  User: 'User',
+  Product: 'Product',
+  WareHouse: 'WareHouse',
+  WarehouseProduct: 'WarehouseProduct',
   StockMovement: 'StockMovement',
   Supplier: 'Supplier',
   SupplierInvoice: 'SupplierInvoice',
-  User: 'User',
-  WareHouse: 'WareHouse',
-  WarehouseProduct: 'WarehouseProduct'
+  AuditLog: 'AuditLog',
+  Category: 'Category',
+  Delivery: 'Delivery',
+  PasswordResetToken: 'PasswordResetToken',
+  Notification: 'Notification',
+  Service: 'Service',
+  ServiceProvider: 'ServiceProvider',
+  ServiceType: 'ServiceType',
+  ServiceLocation: 'ServiceLocation'
 };
 
 /**

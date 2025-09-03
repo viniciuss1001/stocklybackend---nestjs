@@ -10,8 +10,8 @@ export class CategoryController {
 
 	@Post()
 	create(@Body() createCategoryDto: CreateCategoryDto, @Req() req: any) {
-		const companyId: req.user?.companyId;
-		const userId: req.user?.id;
+		const companyId: req.user?.companyId,
+		const userId: req.user?.id,
 
 		return this.categoriesService.create(createCategoryDto, companyId, userId)
 
